@@ -74,3 +74,7 @@ Repositório: https://github.com/khassiooluver1988-droid/LOTOF-CIL-APP
 ## Informativos no carrossel — 26/10/2026
 
 Três banners em SVG responsivos **recriados no estilo visual das imagens de referência**, com manchetes verificadas do UOL e Itatiaia; o quarto banner orienta sobre jogo responsável. As artes são recriações vetoriais, não os PNGs renderizados originalmente. Tocar nos três banners informativos abre a reportagem ou a página de resultados original em uma nova aba, sem exibir o endereço na própria arte. São reportagens datadas, não informações atualizadas em tempo real. O carrossel é usado na demonstração GitHub Pages e no componente React para futura publicação.
+
+## Atualização da estratégia — padrões de paridade
+
+A regra existente de exclusão de **2 pares e 3 ímpares** foi preservada. A especificação para acrescentar a análise histórica e a seleção de padrões P/I (ex.: 7/8, 6/9) está em [docs/ESTRATEGIA-PADROES-PARIDADE.md](docs/ESTRATEGIA-PADROES-PARIDADE.md). A tela deve validar se o padrão selecionado é possível com as 20 dezenas restantes. Frequências são descritivas, não previsões. A planilha enviada até o concurso 3841 ainda precisa ser validada e anexada como arquivo binário ao repositório antes de ser considerada a base oficial publicada.
