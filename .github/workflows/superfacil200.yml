@@ -1,0 +1,30 @@
+name: SuperFacil 200
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/superfacil200.yml', 'scripts/superfacil200.py']
+  schedule:
+    - cron: '23 0,1,3,10 * * *'
+permissions:
+  contents: write
+concurrency: superfacil200
+jobs:
+  atualizar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/superfacil200.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add superfacil-200.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Atualizar janela da Caixa'
+            git push origin HEAD:main
+          fi
+      - run: python3 scripts/superfacil200.py --db
+        env:
+          SUPERFACIL_DB_KEY: ${{ secrets.SUPERFACIL_DB_KEY }}
